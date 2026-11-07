@@ -13,17 +13,21 @@
 <main>
 <section class="page-hero"><div class="wrap"><div class="eyebrow">HELP SHAPE THE FIRST RELEASE</div><h1>Become an E-Bike Companion tester</h1><p>We're looking for Android users and e-bike owners to help test the app, find bugs and improve bike compatibility information before the first public release.</p></div></section>
 <section class="section wrap page-content">
-<div class="callout"><strong>Testing recruitment is open.</strong> Google Play access is invitation-only while we prepare the test track. Submit a private application below; accepted testers will receive the approved opt-in link by email once it is available.</div>
+<div class="callout"><strong>Testing recruitment is open.</strong> Our Google Play closed test is active, and we're welcoming more Android testers. Submit a private application below; accepted testers receive the opt-in link and installation instructions by email.</div>
 <div class="support-grid">
 <article class="support-card"><div class="feature-icon">📱</div><h3>General Android testing</h3><p>Check startup, navigation, settings, ride screens, app stability and offline behaviour across different Android phones.</p></article>
 <article class="support-card"><div class="feature-icon">🚲</div><h3>E-bike compatibility</h3><p>If you own an e-bike, help document the model, display and controller where known, and report what the app can actually observe.</p></article>
 <article class="support-card"><div class="feature-icon">🗺️</div><h3>Maps and ride tools</h3><p>Try importing supported MBTiles maps and GPX routes, and test ride recording while stationary or in a safe, controlled situation.</p></article>
 <article class="support-card"><div class="feature-icon">🔬</div><h3>Read-only research</h3><p>Help evaluate Bluetooth discovery and diagnostic clarity. Experimental drivers are intended to remain read-only; don't test while riding.</p></article>
+<article class="support-card"><div class="feature-icon">📹</div><h3>Ride dashcam</h3><p>Try the integrated dashcam that starts with ride recording when enabled. Check recording settings, saved clips and stopping a recording. Set up and check your phone while stationary; never operate it while riding.</p></article>
 </div>
+<h2 style="margin-top:44px">What we ask of testers</h2>
+<p>Please stay opted in to the Google Play closed test continuously for at least <strong>14 days</strong>, try the app during that time and share honest feedback. We are recruiting at least 12 testers for the closed test and welcome additional volunteers. Applying here does not start your testing period; follow the opt-in instructions in your invitation first.</p>
+<p>You can help with general app testing without a compatible e-bike. For useful feedback, tell us your phone model, Android version, the feature you tried and what happened.</p>
 <h2 style="margin-top:44px">Apply to become a tester</h2>
 <p>Use this private application form to tell us what you can test. Your application is stored as an issue in the private E-Bike Companion app repository, visible only to repository collaborators. Your email and application details will not be posted to the public community repository.</p>
 <form id="tester-application-form" class="support-card" style="display:grid;gap:18px">
-<div class="callout"><strong>Applications are reviewed manually in the private app repository.</strong> Submitting this form does not automatically grant access. If accepted, you will receive an invitation by email with the Google Play testing instructions when the test track is ready.</div>
+<div class="callout"><strong>Applications are reviewed manually in the private app repository.</strong> Submitting this form does not automatically grant access. If accepted, you will receive an invitation by email with the Google Play opt-in and installation instructions. Please check your spam folder too.</div>
 <div><label for="tester-name"><strong>Preferred name or handle</strong></label><input id="tester-name" name="name" maxlength="80" autocomplete="nickname" placeholder="Optional" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:10px;background:var(--surface,#17221e);color:inherit;border:1px solid #39534a"></div>
 <div><label for="tester-email"><strong>Email address for an invitation</strong></label><input id="tester-email" name="email" type="email" maxlength="160" autocomplete="email" required placeholder="you@example.com" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:10px;background:var(--surface,#17221e);color:inherit;border:1px solid #39534a"></div>
 <div class="support-grid">
@@ -36,9 +40,9 @@
 <label style="display:flex;gap:10px;margin:10px 0"><input type="checkbox" name="testAreas" value="Offline maps and GPX">Offline maps and GPX</label>
 <label style="display:flex;gap:10px;margin:10px 0"><input type="checkbox" name="testAreas" value="Read-only research and diagnostics">Read-only research and diagnostics</label>
 </fieldset>
-<div><label for="tester-notes"><strong>Anything else we should know?</strong></label><textarea id="tester-notes" name="notes" maxlength="1500" rows="4" placeholder="Optional: other devices, relevant experience, or availability. Do not include sensitive information." style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:10px;background:var(--surface,#17221e);color:inherit;border:1px solid #39534a"></textarea></div>
+<div><label for="tester-notes"><strong>Anything else we should know?</strong></label><textarea id="tester-notes" name="notes" maxlength="1500" rows="4" placeholder="Optional: dashcam testing, other devices, relevant experience, or availability. Do not include sensitive information." style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:10px;background:var(--surface,#17221e);color:inherit;border:1px solid #39534a"></textarea></div>
 <label style="display:flex;gap:10px;align-items:flex-start"><input id="tester-consent" name="consent" type="checkbox" required style="margin-top:5px"><span>I agree that E-Bike Companion may use these details to review my tester application and, if accepted, email me testing instructions. I understand my details will be stored privately for this purpose and won't be posted to public GitHub issues. I can ask for my application to be deleted by contacting support.</span></label>
-<p class="notice">Please do not submit GPS routes, serial numbers, credentials, health data or other sensitive information. See our <a href="/privacy/">privacy policy</a>. Your application is sent to the private repository through a server-side endpoint; the GitHub credential is never included in this page.</p>
+<p class="notice">Please do not submit GPS routes, serial numbers, credentials, health data or other sensitive information. See our <a href="/privacy/">privacy policy</a>. Your application is shared privately with the project maintainers for review.</p>
 <div class="hero-actions"><button class="button button-primary" type="submit">Submit private application ↗</button></div>
 <p id="tester-status" class="notice" role="status" aria-live="polite"></p>
 </form>
@@ -46,8 +50,7 @@
 (function(){
 const form=document.getElementById('tester-application-form');
 const status=document.getElementById('tester-status');
-// Configure this with the production n8n Webhook URL after importing and testing
-// the private application workflow. Never put API keys or credentials in this page.
+// Same-origin private application endpoint. Credentials remain server-side.
 const APPLICATION_ENDPOINT='/api/tester-applications';
 form.addEventListener('submit',async function(event){
  event.preventDefault();
@@ -79,11 +82,11 @@ form.addEventListener('submit',async function(event){
 <h2 style="margin-top:44px">Who we're looking for</h2>
 <ul><li>Android users willing to install a test build and try a short checklist.</li><li>E-bike owners, especially people willing to share their bike model and hardware details.</li><li>Testers who can describe problems clearly and retest fixes when asked.</li></ul>
 <h2>How to get involved</h2>
-<ol><li>Read the <a href="/privacy/">privacy policy</a> and <a href="/guides/">testing and safety guidance</a>.</li><li>Submit the private application form and wait for manual review.</li><li>If accepted, follow the Google Play opt-in link and installation instructions sent to your email.</li><li>Use the public community repository for bug reports and compatibility evidence only; never post your email address there.</li></ol>
+<ol><li>Read the <a href="/privacy/">privacy policy</a> and <a href="/guides/">testing and safety guidance</a>.</li><li>Submit the private application form and wait for manual review.</li><li>If accepted, follow the Google Play opt-in link and installation instructions sent to your email, using the same Google account in the Play Store.</li><li>Stay opted in continuously for at least 14 days, try the features available to you and send feedback.</li><li>Use the public community repository for bug reports and compatibility evidence only; never post your email address there.</li></ol>
 <p><a class="button button-primary" href="https://github.com/mgaither98-boop/E-BikeCompanion-Community" target="_blank" rel="noopener noreferrer">Visit public community ↗</a> <a class="button button-quiet" href="/contribute/">Contribution guide</a></p>
 <h2>Privacy and safety come first</h2>
 <ul><li>Do not share GPS routes, home/work locations, serial numbers, credentials, tokens or unredacted screenshots in public reports.</li><li>Inspect any diagnostic export before sharing. Reports should contain only information needed to investigate the issue.</li><li>Participation is voluntary. Don't perform research or troubleshoot while riding, and never rely on experimental features for safety-critical decisions.</li><li>Compatibility submissions are evidence for review, not an automatic guarantee that a bike or feature is supported.</li></ul>
-<div class="callout"><strong>Important:</strong> Applications will work only after the GitHub token secret is configured in Cloudflare Pages and the form has been tested. The opt-in link will be emailed only to approved testers; it will not be exposed on this public page.</div>
+<div class="callout"><strong>Need help joining?</strong> If the form reports a problem or you have a question about your invitation, <a href="/support/">contact support</a>. Google Play access is granted after review; please do not post your email address in public community issues.</div>
 </section></main>
 <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="/"><span class="brand-mark"><img src="/assets/ebike-companion-icon.svg" alt="" width="42" height="42"></span><span><strong>E-Bike Companion</strong><small>YOUR RIDE. YOUR DATA.</small></span></a><div class="footer-links"><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="/contribute/">Contribute</a><a href="/compatibility/">Compatibility</a></div><p class="copyright">© 2026 E-Bike Companion. Independent companion software; not affiliated with bike manufacturers.</p></div></footer>
 </body></html>
