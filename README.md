@@ -26,11 +26,14 @@ In the Pages project's **Custom domains**, add `ebike.magservers.org`. Follow th
 
 ## Current app release
 
-The site release page is synced from the app repository. Current candidate: **v0.9.8+59**, merged to `main`; Android build #1498 passed and produced signed APK/AAB assets. The compatibility page reflects the current driver status: Fiido M1 Pro 2025/26 verified, Fiido C11 Pro telemetry-only, and other models experimental or read-only unless individually validated. The Play listing URL remains intentionally blank until public Play publication.
+Version **1.0.0+60** was released on 5 December 2026, as reported by the app owner. The site release page and homepage use the Android package listing URL. Fiido M1 Pro 2025/26 is the only physically verified control profile; Fiido C11 Pro is telemetry-only, and other models remain experimental/read-only unless individually validated.
 
-## Remaining before wider public launch
-- [ ] Add and test the real Google Play listing URL on the Releases page and homepage when the public listing is available.
-- [x] Show the current app version/build (0.9.8+59) on the release page.
+## Post-release website and privacy review
+- [x] Update homepage, release page, roadmap and tester information for version 1.0.0.
+- [ ] Confirm the Google Play listing URL is publicly accessible to the intended audience.
+- [ ] Review the privacy policy against the exact 1.0.0 build, SDKs, permissions, network behaviour, monitoring and report retention; the current page calls for owner review.
+- [ ] Confirm the privacy page is linked from the live app and Play Console.
+- [ ] Test each public route, responsive layout, keyboard navigation, contrast and accessibility.
 - [ ] Publish the minimum Android version and supported Android versions after checking the release manifest.
 - [ ] Configure the private tester intake by adding the `GITHUB_TESTER_TOKEN` secret in Cloudflare Pages, then test that applications appear only as issues in the private app repository. See `automation/PRIVATE_GITHUB_TESTER_SETUP.md`.
 - [ ] Configure and test the account-free public report endpoint: add a fine-grained `COMMUNITY_GITHUB_TOKEN` Cloudflare Pages secret restricted to `mgaither98-boop/E-BikeCompanion-Community` with Issues: Read and write. The endpoint creates public issues from `/support/`; never expose the token in browser code. Text-only reports are supported by this endpoint; secure diagnostic ZIP upload needs a separately configured private object-storage flow.
